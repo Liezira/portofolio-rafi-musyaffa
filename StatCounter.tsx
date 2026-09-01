@@ -7,9 +7,17 @@ type Props = {
   label: string;
   detail: string;
   delay?: number;
+  accent?: 'signal' | 'amber';
 };
 
-export default function StatCounter({ value, suffix = '', label, detail, delay = 0 }: Props) {
+export default function StatCounter({
+  value,
+  suffix = '',
+  label,
+  detail,
+  delay = 0,
+  accent = 'signal',
+}: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-10% 0px' });
   const count = useMotionValue(0);
@@ -27,7 +35,11 @@ export default function StatCounter({ value, suffix = '', label, detail, delay =
 
   return (
     <div ref={ref} className="flex flex-col gap-2">
-      <div className="font-mono text-4xl md:text-5xl font-medium tracking-tight text-ink">
+      <div
+        className={`font-mono text-4xl md:text-5xl font-medium tracking-tight ${
+          accent === 'amber' ? 'text-amber' : 'text-signal'
+        }`}
+      >
         <motion.span>{rounded}</motion.span>
         {suffix}
       </div>

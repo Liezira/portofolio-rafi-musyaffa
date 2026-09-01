@@ -54,6 +54,7 @@ export default function About() {
                 label={stat.label}
                 detail={stat.detail}
                 delay={i * 0.1}
+                accent={i % 2 === 0 ? 'signal' : 'amber'}
               />
             ))}
           </div>

@@ -25,12 +25,14 @@ export default function SignalRail({ active }: Props) {
       <div className="relative h-[38vh] w-px pointer-events-auto">
         <div className="absolute inset-0 bg-signal-dim/40" />
         <motion.div
-          className="absolute top-0 left-0 w-px bg-signal origin-top"
+          className="absolute top-0 left-0 w-px bg-gradient-to-b from-signal to-amber origin-top"
           style={{ scaleY: progress, height: '100%' }}
         />
         <div className="absolute inset-0 flex flex-col justify-between">
-          {sections.map((section) => {
+          {sections.map((section, i) => {
             const isActive = active === section.id;
+            const isLate = i >= sections.length - 2;
+            const dotColor = isLate ? 'var(--color-amber)' : 'var(--color-signal)';
             return (
               <div
                 key={section.id}
@@ -45,7 +47,7 @@ export default function SignalRail({ active }: Props) {
                   aria-current={isActive ? 'true' : undefined}
                   className="relative -left-[3px] block h-[7px] w-[7px] rounded-full transition-colors duration-300"
                   style={{
-                    backgroundColor: isActive ? 'var(--color-signal)' : 'var(--color-ink-faint)',
+                    backgroundColor: isActive ? dotColor : 'var(--color-ink-faint)',
                   }}
                 />
                 <span

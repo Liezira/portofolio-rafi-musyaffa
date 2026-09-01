@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { profile } from '../lib/data';
+import MagneticLink from './MagneticLink';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -37,17 +38,18 @@ export default function Contact() {
 
         <div className="md:col-span-4 md:col-start-9 flex flex-col gap-1 md:items-end">
           {links.map((link) => (
-            <a
+            <MagneticLink
               key={link.label}
               href={link.href}
+              strength={0.25}
               target={link.href.startsWith('http') ? '_blank' : undefined}
               rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
               data-cursor="active"
-              className="underline-draw group flex items-center gap-2 py-3 md:py-2 font-mono text-sm text-ink hover:text-signal transition-colors"
+              className="underline-draw group flex items-center gap-2 py-3 md:py-2 font-mono text-sm text-ink hover:text-amber transition-colors"
             >
               {link.label}
               <ArrowUpRight className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition-opacity" />
-            </a>
+            </MagneticLink>
           ))}
         </div>
       </motion.div>

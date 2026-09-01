@@ -8,6 +8,9 @@ import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Nav from './components/Nav';
 import Projects from './components/Projects';
+import ScrollAurora from './components/ScrollAurora';
+import ScrollInterlude from './components/ScrollInterlude';
+import ScrollProgressBar from './components/ScrollProgressBar';
 import SignalRail from './components/SignalRail';
 import Skills from './components/Skills';
 import { sections } from './lib/data';
@@ -20,10 +23,12 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen font-sans selection:bg-signal selection:text-canvas">
+        <ScrollAurora />
         <div className="grid-field" />
         <div className="grain" />
         <Cursor />
 
+        <ScrollProgressBar />
         <Nav active={active} />
         <SignalRail active={active} />
 
@@ -33,6 +38,7 @@ export default function App() {
           <Experience />
           <Projects />
           <Skills />
+          <ScrollInterlude />
           <Contact />
         </main>
 
