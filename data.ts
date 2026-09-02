@@ -43,8 +43,8 @@ export const experience: ExperienceItem[] = [
       'Engineered scalable web applications and management systems from scratch, focusing on multi-tenant architecture, digital archiving, and interactive simulations.',
     points: [
       'Developed Barventis, a multi-tenant ERP & POS platform for F&B businesses, featuring role-based access, real-time stock deduction, and automated PDF/Excel reporting.',
-      'Built ZIdu, a comprehensive digital archive management system designed to streamline document storage, categorization, and retrieval processes.',
-      'Created Ruang Simulasi (Simulation Room), an interactive application designed to facilitate practical, scenario-based learning and testing environments.',
+      'Built ZiDu, a multi-tenant school management platform (4 role tiers) covering online exams, attendance, grading, and a statistics-backed A/B testing dashboard for teachers.',
+      'Created Ruang Simulasi, a UTBK exam-simulation platform split across 3 coordinated apps — a proctored exam room with anti-cheat detection, a credits/token purchase system, and an admin question-bank console.',
     ],
     stack: ['React', 'TypeScript', 'PostgreSQL', 'Node.js', 'Vitest'],
   },
@@ -129,6 +129,49 @@ export const featuredProject = {
     },
   ] as ProjectModule[],
 };
+
+export type OtherProject = {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
+  stack: string[];
+  role: string;
+};
+
+export const otherProjects: OtherProject[] = [
+  {
+    id: 'zidu',
+    name: 'ZiDu',
+    tagline: 'Multi-tenant school management platform',
+    description:
+      'A role-based SaaS platform for Indonesian schools (SMP/SMA/SMK/MA) — online exams, attendance, grading, and report cards, all sharing one Supabase-backed data model across four permission tiers.',
+    highlights: [
+      'Proctored exam room with a question bank supporting bulk CSV import and per-question score weighting',
+      'A/B testing dashboard where teachers compare two teaching approaches with a built-in Welch\u2019s t-test for statistical significance',
+      'Cache-first auth layer with background refresh, so role-based dashboards load instantly instead of flashing a loading screen',
+      'Super-admin console for managing schools and subscriptions across the whole platform',
+    ],
+    stack: ['React', 'Supabase / PostgreSQL', 'Realtime', 'Tailwind CSS'],
+    role: 'Solo full-stack build',
+  },
+  {
+    id: 'ruang-simulasi',
+    name: 'Ruang Simulasi',
+    tagline: 'UTBK exam-simulation platform, 3 coordinated apps',
+    description:
+      'A practice-exam platform for Indonesia\u2019s UTBK university entrance test, split into three apps sharing one Firebase backend: a landing/auth/credits app, a dedicated exam-room app, and an admin console for the question bank.',
+    highlights: [
+      'Timed, fullscreen exam room with LaTeX-rendered math questions and a resumable per-subtest countdown',
+      'Graded anti-cheat system — tab-switching, lost focus, and exiting fullscreen accumulate a violation score instead of triggering an instant fail',
+      'Firestore-transaction credit system: buying a package mints one-time exam tokens, atomically deducted per attempt',
+      'Admin question-bank editor with rich text, image upload, and bulk import from Excel',
+    ],
+    stack: ['React', 'Firebase / Firestore', 'KaTeX', 'Vite'],
+    role: 'Solo full-stack build',
+  },
+];
 
 export type SkillGroup = {
   id: string;

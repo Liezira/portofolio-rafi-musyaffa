@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 
 type SectionHeaderProps = {
   title: string;
@@ -6,7 +6,7 @@ type SectionHeaderProps = {
   delay?: number;
 };
 
-const headerVariant = {
+const headerVariant: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
@@ -17,7 +17,7 @@ const headerVariant = {
   },
 };
 
-const charVariant = {
+const charVariant: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: {
     opacity: 1,
@@ -30,7 +30,7 @@ const charVariant = {
   },
 };
 
-export const SectionHeader = ({ title, className = '', delay = 0 }: SectionHeaderProps) => {
+export const SectionHeader = ({ title, className = '' }: SectionHeaderProps) => {
   return (
     <motion.h2
       variants={headerVariant}

@@ -1,13 +1,18 @@
 import { useRef } from 'react';
 import { motion, useMotionTemplate, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight, GitMerge, ShieldCheck, TestTube2 } from 'lucide-react';
+import { ArrowUpRight, GitMerge, GraduationCap, ShieldCheck, TestTube2, Timer } from 'lucide-react';
 import { SectionHeader } from './components/ui/SectionHeader';
-import { featuredProject, type ProjectModule } from './data';
+import { featuredProject, otherProjects, type OtherProject, type ProjectModule } from './data';
 
 const icons = {
   validation: ShieldCheck,
   testing: TestTube2,
   debugging: GitMerge,
+};
+
+const otherIcons: Record<string, typeof GraduationCap> = {
+  zidu: GraduationCap,
+  'ruang-simulasi': Timer,
 };
 
 const topClasses = ['top-24', 'top-[7.5rem]', 'top-[9rem]'];
@@ -98,6 +103,55 @@ function ProjectCard({ module, index }: CardProps) {
   );
 }
 
+type OtherCardProps = {
+  project: OtherProject;
+};
+
+function OtherProjectCard({ project }: OtherCardProps) {
+  const Icon = otherIcons[project.id] ?? GraduationCap;
+
+  return (
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.3 }}
+      className="rounded-3xl border border-line bg-surface/60 backdrop-blur-sm p-8 md:p-10 flex flex-col h-full"
+    >
+      <div className="flex items-center justify-between mb-6">
+        <Icon className="w-7 h-7 text-signal" strokeWidth={1.5} />
+        <span className="font-mono text-[11px] uppercase tracking-widest text-ink-faint">{project.role}</span>
+      </div>
+
+      <h4 className="text-xl md:text-2xl font-medium tracking-tight mb-1">{project.name}</h4>
+      <span className="font-mono text-[11px] uppercase tracking-widest text-ink-dim block mb-4">
+        {project.tagline}
+      </span>
+      <p className="text-sm text-ink-dim leading-relaxed mb-6">{project.description}</p>
+
+      <ul className="space-y-2.5 mb-8">
+        {project.highlights.map((h) => (
+          <li key={h} className="flex gap-3 text-sm text-ink-dim leading-relaxed">
+            <span className="mt-2 h-1 w-1 rounded-full bg-signal flex-shrink-0" />
+            <span>{h}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap gap-2 mt-auto pt-2">
+        {project.stack.map((tech) => (
+          <span
+            key={tech}
+            className="font-mono text-[11px] uppercase tracking-wide text-ink-dim border border-line rounded-full px-3 py-1"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="projects" className="px-6 md:px-12 lg:pl-24 pt-12 md:pt-20 pb-24 md:pb-32 max-w-[1600px] mx-auto">
@@ -137,6 +191,28 @@ export default function Projects() {
           <ProjectCard key={module.id} module={module} index={i} />
         ))}
       </div>
+
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
+        className="relative z-40 mt-20 md:mt-28"
+      >
+        <div className="mb-8 md:mb-10">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-ink-faint block mb-3">
+            Other systems
+          </span>
+          <h3 className="text-2xl md:text-3xl font-medium tracking-tight max-w-xl">
+            Two more platforms built solo, end to end
+          </h3>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {otherProjects.map((project) => (
+            <OtherProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </motion.div>
 
       <motion.a
         href="https://github.com/Liezira"

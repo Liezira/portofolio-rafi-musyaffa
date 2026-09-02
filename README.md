@@ -1,20 +1,42 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Rafi Musyaffa Ahmad — Portfolio
 
-# Run and deploy your AI Studio app
+Personal portfolio site for Rafi Musyaffa Ahmad (QA Engineer & Data Analyst), built with React 19, Vite 6, TypeScript, Tailwind CSS v4, and Framer Motion.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/3166239c-8a7e-4906-8152-f2df35455bfc
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js 18.18+
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   ```
+   npm install
+   ```
+2. Start the dev server:
+   ```
+   npm run dev
+   ```
+3. Build for production:
+   ```
+   npm run build
+   ```
+   Output goes to `dist/`.
+
+## Deploy on Vercel
+
+This repo already includes a `vercel.json` configured for a static Vite build:
+- Framework: Vite
+- Install command: `npm install`
+- Build command: `npm run build`
+- Output directory: `dist`
+- SPA rewrite: all routes fall back to `index.html`
+
+Steps:
+1. Push this repo to GitHub/GitLab/Bitbucket.
+2. In Vercel, click **Add New → Project** and import the repo.
+3. Vercel will auto-detect the settings above — no extra configuration needed.
+4. Deploy.
+
+Alternatively, from the CLI:
+```
+npm i -g vercel
+vercel
+```
