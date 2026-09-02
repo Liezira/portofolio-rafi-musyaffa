@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import { profile, sections } from '../lib/data';
+import { profile, sections } from './data';
 import MagneticLink from './MagneticLink';
 
 type Props = {

@@ -1,7 +1,8 @@
 import { useRef } from 'react';
-import { motion, useMotionTemplate, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionTemplate, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, GitMerge, ShieldCheck, TestTube2 } from 'lucide-react';
-import { featuredProject, type ProjectModule } from '../lib/data';
+import { SectionHeader } from './components/ui/SectionHeader';
+import { featuredProject, type ProjectModule } from './data';
 
 const icons = {
   validation: ShieldCheck,
@@ -30,12 +31,15 @@ function ProjectCard({ module, index }: CardProps) {
     target: wrapperRef,
     offset: ['start start', 'end start'],
   });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.93]);
-  const brightness = useTransform(scrollYProgress, [0, 1], [1, 0.5]);
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.3 });
+  const scale = useTransform(smoothProgress, [0, 1], [1, 0.93]);
+  const brightness = useTransform(smoothProgress, [0, 1], [1, 0.5]);
   const filter = useMotionTemplate`brightness(${brightness})`;
 
   return (
-    <div ref={wrapperRef} className={`relative md:h-[145vh] ${zClasses[index] ?? 'z-10'}`}>
+    // Was 145vh per card (435vh total) — tightened so the peel-away
+    // effect still reads clearly without long dead scroll between cards.
+    <div ref={wrapperRef} className={`relative md:h-[108vh] ${zClasses[index] ?? 'z-10'}`}>
       <div className={`md:sticky ${topClasses[index] ?? 'top-24'} mb-8 md:mb-0`}>
         <motion.div
           style={{ scale, filter }}
@@ -96,16 +100,16 @@ function ProjectCard({ module, index }: CardProps) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="px-6 md:px-12 lg:pl-24 py-28 md:py-36 max-w-[1600px] mx-auto">
+    <section id="projects" className="px-6 md:px-12 lg:pl-24 pt-12 md:pt-20 pb-24 md:pb-32 max-w-[1600px] mx-auto">
       <motion.div
         variants={fadeUp}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.5 }}
-        className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-6 mb-16 md:mb-24"
+        className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-6 mb-14 md:mb-20"
       >
         <div className="md:col-span-4">
-          <h2 className="text-3xl md:text-4xl font-medium tracking-tight">Featured work</h2>
+          <SectionHeader title="Featured work" />
         </div>
         <div className="md:col-span-7 md:col-start-6">
           <div className="flex items-baseline gap-3 flex-wrap mb-3">
@@ -142,7 +146,7 @@ export default function Projects() {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        className="underline-draw relative z-40 mt-16 md:mt-24 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink-dim hover:text-ink transition-colors"
+        className="underline-draw relative z-40 mt-14 md:mt-20 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink-dim hover:text-ink transition-colors"
       >
         More projects on GitHub
         <ArrowUpRight className="w-3.5 h-3.5" />

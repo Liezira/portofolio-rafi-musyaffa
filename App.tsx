@@ -1,51 +1,58 @@
 import { useMemo } from 'react';
 import { MotionConfig } from 'framer-motion';
-import About from './components/About';
-import Contact from './components/Contact';
-import Cursor from './components/Cursor';
-import Experience from './components/Experience';
-import Footer from './components/Footer';
-import Hero from './components/Hero';
-import Nav from './components/Nav';
-import Projects from './components/Projects';
-import ScrollAurora from './components/ScrollAurora';
-import ScrollInterlude from './components/ScrollInterlude';
-import ScrollProgressBar from './components/ScrollProgressBar';
-import SignalRail from './components/SignalRail';
-import Skills from './components/Skills';
-import { sections } from './lib/data';
-import { useActiveSection } from './hooks/useActiveSection';
+import { ReactLenis } from 'lenis/react';
+import About from './About';
+import Contact from './Contact';
+import CoreFeatures from './CoreFeatures';
+import Cursor from './Cursor';
+import Experience from './Experience';
+import Footer from './Footer';
+import Hero from './Hero';
+import Nav from './Nav';
+import Projects from './Projects';
+import ScrollAurora from './ScrollAurora';
+import ScrollInterlude from './ScrollInterlude';
+import ScrollProgressBar from './ScrollProgressBar';
+import SignalRail from './SignalRail';
+import Skills from './Skills';
+import { TextScrollAnimation } from './components/ui/text-scroll-animation';
+import { sections } from './data';
+import { useActiveSection } from './useActiveSection';
 
 export default function App() {
   const ids = useMemo(() => sections.map((s) => s.id), []);
   const active = useActiveSection(ids);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen font-sans selection:bg-signal selection:text-canvas">
-        <ScrollAurora />
-        <div className="grid-field" />
-        <div className="grain" />
-        <Cursor />
+    <ReactLenis root options={{ anchors: { offset: -88, duration: 1.2 } }}>
+      <MotionConfig reducedMotion="user">
+        <div className="relative min-h-screen font-sans selection:bg-signal selection:text-canvas">
+          <ScrollAurora />
+          <div className="grid-field" />
+          <div className="grain" />
+          <Cursor />
 
-        <ScrollProgressBar />
-        <Nav active={active} />
-        <SignalRail active={active} />
+          <ScrollProgressBar />
+          <Nav active={active} />
+          <SignalRail active={active} />
 
-        <main className="relative z-10">
-          <Hero />
-          <About />
-          <Experience />
-          <Projects />
-          <Skills />
-          <ScrollInterlude />
-          <Contact />
-        </main>
+          <main className="relative z-10">
+            <Hero />
+            <About />
+            <Experience />
+            <Projects />
+            <CoreFeatures />
+            <TextScrollAnimation />
+            <Skills />
+            <ScrollInterlude />
+            <Contact />
+          </main>
 
-        <div className="relative z-10">
-          <Footer />
+          <div className="relative z-10">
+            <Footer />
+          </div>
         </div>
-      </div>
-    </MotionConfig>
+      </MotionConfig>
+    </ReactLenis>
   );
 }

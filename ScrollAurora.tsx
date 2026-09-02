@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 
 /**
  * A quiet, functional backdrop: two blurred color masses whose position
@@ -7,7 +7,10 @@ import { motion, useScroll, useTransform } from 'framer-motion';
  * itself tracks the story the page is telling, not just decoration.
  */
 export default function ScrollAurora() {
-  const { scrollYProgress } = useScroll();
+  const { scrollYProgress: rawProgress } = useScroll();
+  // A slightly loose spring so the backdrop drifts a beat behind the
+  // foreground — reads as atmosphere, not something rigidly wired to scroll.
+  const scrollYProgress = useSpring(rawProgress, { stiffness: 60, damping: 20, mass: 0.6 });
 
   const blueY = useTransform(scrollYProgress, [0, 1], ['-10%', '50%']);
   const amberY = useTransform(scrollYProgress, [0, 1], ['20%', '-20%']);

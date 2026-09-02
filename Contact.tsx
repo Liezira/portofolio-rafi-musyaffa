@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { profile } from '../lib/data';
+import { SectionHeader } from './components/ui/SectionHeader';
+import { profile } from './data';
 import MagneticLink from './MagneticLink';
 
 const fadeUp = {
@@ -25,11 +26,7 @@ export default function Contact() {
         className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-10 border-t border-line pt-16"
       >
         <div className="md:col-span-7">
-          <h2 className="text-4xl md:text-6xl font-medium tracking-tight leading-[1.05]">
-            Have a system worth
-            <br />
-            stress-testing?
-          </h2>
+          <SectionHeader title="Have a system worth stress-testing?" className="text-4xl md:text-6xl leading-[1.05] max-w-lg" />
           <p className="mt-6 text-ink-dim font-light max-w-md">
             I'm open to QA engineering and data analyst roles — reach out directly, I read every
             message myself.

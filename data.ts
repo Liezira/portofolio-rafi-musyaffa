@@ -4,15 +4,15 @@
 export const profile = {
   name: 'Rafi Musyaffa Ahmad',
   initials: 'RA',
-  roles: ['QA Engineer', 'Data Analyst', 'Root-Cause Analyst', 'Test Architect'],
+  roles: ['Software Engineer', 'QA Engineer', 'Data Analyst', 'Root-Cause Analyst', 'Test Architect'],
   location: 'South Tangerang, Indonesia',
   email: 'ahmadrafimusyaffa@gmail.com',
   phone: '0858 1323 7111',
   linkedin: 'https://linkedin.com/in/rafi-musyaffa-ahmad',
   github: 'https://github.com/Liezira',
   summary:
-    "I spend my days trying to break things on purpose, so users never have to. My background sits at the intersection of software QA and data analysis — tracing bugs to their root cause, designing validation rules that catch bad data before it reaches a report, and writing the automated tests that make sure a fix stays fixed.",
-  thesis: "I find what breaks — before your users do.",
+    "I spend my days architecting robust systems and trying to break things on purpose. My background sits at the intersection of software engineering, QA, and data analysis — building scalable multi-tenant platforms, tracing bugs to their root cause, and designing validation rules that catch bad data before it reaches a report.",
+  thesis: "I build systems that scale, and find what breaks before your users do.",
 };
 
 export const stats = [
@@ -34,6 +34,20 @@ export type ExperienceItem = {
 };
 
 export const experience: ExperienceItem[] = [
+  {
+    id: 'software-engineer',
+    role: 'Software Engineer',
+    org: 'Independent / Freelance',
+    period: '2023 — Present',
+    summary:
+      'Engineered scalable web applications and management systems from scratch, focusing on multi-tenant architecture, digital archiving, and interactive simulations.',
+    points: [
+      'Developed Barventis, a multi-tenant ERP & POS platform for F&B businesses, featuring role-based access, real-time stock deduction, and automated PDF/Excel reporting.',
+      'Built ZIdu, a comprehensive digital archive management system designed to streamline document storage, categorization, and retrieval processes.',
+      'Created Ruang Simulasi (Simulation Room), an interactive application designed to facilitate practical, scenario-based learning and testing environments.',
+    ],
+    stack: ['React', 'TypeScript', 'PostgreSQL', 'Node.js', 'Vitest'],
+  },
   {
     id: 'guci-emas',
     role: 'Data Analyst',
@@ -124,6 +138,16 @@ export type SkillGroup = {
 
 export const skills: SkillGroup[] = [
   {
+    id: 'engineering',
+    label: 'Software Engineering',
+    items: [
+      { name: 'Full-Stack Development', detail: 'End-to-end web architectures' },
+      { name: 'System Architecture', detail: 'Multi-tenant & Role-based systems' },
+      { name: 'API Design', detail: 'RESTful endpoints & integrations' },
+      { name: 'Database Design', detail: 'Relational schemas & NoSQL structures' },
+    ],
+  },
+  {
     id: 'qa',
     label: 'QA & Testing',
     items: [
@@ -131,37 +155,27 @@ export const skills: SkillGroup[] = [
       { name: 'Test Case Design', detail: 'Structured, severity-graded scenarios' },
       { name: 'Data Validation Rules', detail: 'Tenant, branch & recipe integrity checks' },
       { name: 'Root Cause Analysis', detail: 'Traced complaint rates down by 30%' },
-      { name: 'Regression Verification', detail: 'Confirming a fix stays fixed' },
-      { name: 'Bug Tracking & Debugging', detail: 'From symptom back to source' },
     ],
   },
   {
-    id: 'languages',
-    label: 'Languages',
+    id: 'stack',
+    label: 'Languages & Frameworks',
     items: [
+      { name: 'TypeScript / JavaScript', detail: 'Core application logic' },
+      { name: 'React & Tailwind CSS', detail: 'Responsive, modern frontends' },
+      { name: 'Node.js', detail: 'Server-side logic & APIs' },
       { name: 'Python', detail: 'Data analysis & automation scripts' },
       { name: 'SQL', detail: 'Querying & validating relational data' },
-      { name: 'JavaScript / TypeScript', detail: 'Application logic & test suites' },
     ],
   },
   {
     id: 'tools',
     label: 'Tools & Platforms',
     items: [
-      { name: 'Git / GitHub', detail: 'Version control across every project' },
-      { name: 'Excel', detail: 'Pivot tables, VLOOKUP, macros' },
+      { name: 'Git & CI/CD', detail: 'Version control and automated pipelines' },
       { name: 'Supabase / PostgreSQL', detail: 'Multi-tenant relational data' },
-      { name: 'Firebase Firestore', detail: 'Document-based data stores' },
-    ],
-  },
-  {
-    id: 'concepts',
-    label: 'Concepts',
-    items: [
-      { name: 'Data Integrity Validation', detail: 'Stopping bad data at the door' },
-      { name: 'Exploratory Data Analysis', detail: 'Finding the pattern before the fix' },
-      { name: 'Edge-Case Analysis', detail: 'Where most bugs actually live' },
-      { name: 'Dashboard & Report QA', detail: 'Numbers people can trust' },
+      { name: 'Docker', detail: 'Containerized environments' },
+      { name: 'Firebase', detail: 'Real-time document stores' },
     ],
   },
 ];

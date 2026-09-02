@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { skills, type SkillGroup } from '../lib/data';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { SectionHeader } from './components/ui/SectionHeader';
+import { skills, type SkillGroup } from './data';
 
 const fadeIn = {
   hidden: { opacity: 0, scale: 0.98 },
@@ -21,7 +22,8 @@ type ColumnProps = {
 
 function SkillColumn({ group, index, hovered, onHover }: ColumnProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const { scrollYProgress: rawProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const scrollYProgress = useSpring(rawProgress, { stiffness: 110, damping: 24, mass: 0.4 });
   const speed = speeds[index % speeds.length];
   const y = useTransform(scrollYProgress, [0, 1], [speed * 36, speed * -36]);
 
@@ -82,16 +84,8 @@ export default function Skills() {
   const [hovered, setHovered] = useState<string | null>(null);
 
   return (
-    <section id="skills" className="px-6 md:px-12 lg:pl-24 py-28 md:py-36 max-w-[1600px] mx-auto overflow-hidden">
-      <motion.h2
-        variants={fadeIn}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.6 }}
-        className="text-3xl md:text-4xl font-medium tracking-tight mb-16 md:mb-20"
-      >
-        Toolkit
-      </motion.h2>
+    <section id="skills" className="px-6 md:px-12 lg:pl-24 py-24 md:py-32 max-w-[1600px] mx-auto overflow-hidden">
+      <SectionHeader title="Toolkit" className="mb-14 md:mb-16" />
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-x-8 gap-y-16">
         {skills.map((group, i) => (

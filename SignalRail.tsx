@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { sections } from '../lib/data';
+import { sections } from './data';
 
 type Props = {
   active: string;

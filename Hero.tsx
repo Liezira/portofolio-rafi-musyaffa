@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import { profile } from '../lib/data';
+import { profile } from './data';
 import MagneticLink from './MagneticLink';
 
 const container = {
@@ -36,11 +36,14 @@ export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress: rawScrollProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
+  const scrollYProgress = useSpring(rawScrollProgress, { stiffness: 120, damping: 26, mass: 0.3 });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '60%']);
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.5], [0.03, 0]);
   const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
 
@@ -58,9 +61,19 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center px-6 md:px-12 lg:pl-24 pt-32 pb-24 max-w-[1600px] mx-auto"
+      className="relative min-h-screen flex flex-col justify-center px-6 md:px-12 lg:pl-24 pt-32 pb-24 max-w-[1600px] mx-auto overflow-hidden"
     >
-      <motion.div style={{ y, opacity, scale }} className="origin-top">
+      {/* Hero Text Parallax */}
+      <motion.div 
+        style={{ y: bgY, opacity: bgOpacity }} 
+        className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 select-none overflow-hidden"
+      >
+        <span className="text-[25vw] font-bold tracking-tighter whitespace-nowrap text-signal">
+          QA ENGINEER
+        </span>
+      </motion.div>
+
+      <motion.div style={{ y, opacity, scale }} className="origin-top relative z-10">
         <div className="flex items-center gap-3 mb-8 font-mono text-xs uppercase tracking-widest text-ink-dim">
           <span className="relative flex h-1.5 w-1.5">
             <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-signal" />
@@ -72,7 +85,7 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="text-[11vw] sm:text-[9vw] md:text-[6.4vw] leading-[0.98] font-medium tracking-[-0.03em] max-w-5xl"
+          className="text-[11vw] sm:text-[9vw] md:text-[6.4vw] leading-[0.98] font-medium tracking-[-0.03em] max-w-5xl mix-blend-difference text-ink"
         >
           <span className="block overflow-hidden">
             <motion.span variants={line} className="block">
@@ -88,7 +101,7 @@ export default function Hero() {
 
         <motion.svg
           viewBox="0 0 640 48"
-          className="mt-8 w-full max-w-xl h-8 md:h-10"
+          className="mt-8 w-full max-w-xl h-8 md:h-10 mix-blend-difference"
           fill="none"
           initial="hidden"
           animate="show"
@@ -144,7 +157,7 @@ export default function Hero() {
         transition={{ delay: 1.2, duration: 0.6 }}
         data-cursor="active"
         aria-label="Scroll to about section"
-        className="hidden md:flex absolute bottom-12 left-6 md:left-12 lg:left-24 items-center gap-3 font-mono text-xs uppercase tracking-widest text-ink-dim hover:text-signal transition-colors"
+        className="hidden md:flex absolute bottom-12 left-6 md:left-12 lg:left-24 items-center gap-3 font-mono text-xs uppercase tracking-widest text-ink-dim hover:text-signal transition-colors z-20"
       >
         <ArrowDown className="w-3.5 h-3.5 animate-bounce" style={{ animationDuration: '2s' }} />
         Scroll
